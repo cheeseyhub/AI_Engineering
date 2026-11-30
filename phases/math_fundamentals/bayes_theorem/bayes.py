@@ -12,19 +12,16 @@ p(b) = Evidence Total probability of seeing B under all the possibilities.
 
 """
 
-def bayes(prior, likelihood, false_positive_rate):
-    evidence = likelihood * prior + false_positive_rate * (1- prior);
-    posterior = likelihood * prior / evidence;
-    return posterior;
+# def bayes(prior, likelihood, false_positive_rate):
+#     evidence = likelihood * prior + false_positive_rate * (1- prior);
+#     posterior = likelihood * prior / evidence;
+#     return posterior;
 
     
-result = bayes(prior=0.0001, likelihood=0.99, false_positive_rate=0.01)
-print(f"P(sick|positive) = {result:.4f}")
+# result = bayes(prior=0.0001, likelihood=0.99, false_positive_rate=0.01)
+# print(f"P(sick|positive) = {result:.4f}")
 
 
-"""
-Todo: Build a naive Bayer classifier which is used in spam filtering  and recommendation systems.
-"""
 
 class NaiveBayes:
     def __init__(self,smoothing = 1.0):
@@ -43,8 +40,62 @@ class NaiveBayes:
                 self.class_word_totals[label] +=1;
                 self.vocab.add(word);
 
+                
+    def predict(self,document):
+        words = [word for word in document.lower().split() if word in self.vocab];
+        total_docs = sum(self.class_counts.values());
+        vocab_size = len(self.vocab);
+        best_class = None
+        best_score = float("-inf");
+        for cls in self.class_counts:
+            score = math.log(self.class_counts[cls] / total_docs);
+            for word in words:
+                count = self.word_counts[cls].get(word,0);
+                total = self.class_word_totals[cls];
+                score += math.log((count + self.smoothing) / (total + self.smoothing + vocab_size));
+            if score > best_score:
+                best_score = score;
+                best_class = cls;
+
+                
+        return best_class;
+                
 
 
 
 
 
+
+
+train_docs = [
+    "win free money now",
+    "free lottery ticket winner",
+    "claim your prize today free",
+    "urgent offer free cash",
+    "congratulations you won free",
+    "meeting tomorrow at noon",
+    "project update attached",
+    "can we schedule a call",
+    "quarterly report review",
+    "lunch on thursday sounds good",
+    "team standup notes attached",
+    "please review the pull request",
+]
+
+train_labels = [
+    "spam", "spam", "spam", "spam", "spam",
+    "ham", "ham", "ham", "ham", "ham", "ham", "ham",
+]
+
+classifier = NaiveBayes()
+classifier.train(train_docs, train_labels)
+
+test_messages = [
+    "free money waiting for you",
+    "meeting rescheduled to friday",
+    "you won a free prize",
+    "please review the attached report",
+]
+
+for msg in test_messages:
+    print(f"  '{msg}' -> {classifier.predict(msg)}")
