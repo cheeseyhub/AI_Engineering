@@ -12,14 +12,19 @@ p(b) = Evidence Total probability of seeing B under all the possibilities.
 
 """
 
-# def bayes(prior, likelihood, false_positive_rate):
-#     evidence = likelihood * prior + false_positive_rate * (1- prior);
-#     posterior = likelihood * prior / evidence;
-#     return posterior;
+def bayes(prior, likelihood, false_positive_rate):
+    evidence = likelihood * prior + false_positive_rate * (1- prior);
+    posterior = likelihood * prior / evidence;
+    return posterior;
 
     
 # result = bayes(prior=0.0001, likelihood=0.99, false_positive_rate=0.01)
 # print(f"P(sick|positive) = {result:.4f}")
+
+
+
+
+
 
 
 
@@ -59,6 +64,7 @@ class NaiveBayes:
 
                 
         return best_class;
+
                 
 
 
@@ -99,3 +105,25 @@ test_messages = [
 
 for msg in test_messages:
     print(f"  '{msg}' -> {classifier.predict(msg)}")
+
+    
+
+
+def show_top_words(classifier, word_class, n = 5):
+    vocab_size = len(classifier.vocab);
+    total = classifier.class_word_totals[word_class];
+    probs = {};
+    for word in classifier.vocab:
+        count = classifier.word_counts[word_class].get(word, 0);
+        probs[word] = (count + classifier.smoothing) /  (total + classifier.smoothing * vocab_size);
+
+    sorted_words = sorted(probs.items() , key = lambda x : x[1] , reverse=True);
+    for word, prob in sorted_words[:n]:
+        print(f" { word} : {prob:.4f}");
+
+
+
+print("Top spam words")
+show_top_words(classifier, "spam");
+print("Top ham words")
+show_top_words(classifier, "spam");
