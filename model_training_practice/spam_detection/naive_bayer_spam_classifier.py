@@ -23,11 +23,12 @@ x_train, x_test,y_train, y_test = train_test_split(text,labels,test_size=0.25,ra
 
 vectorizer = CountVectorizer();
 bag_of_words_train = vectorizer.fit_transform(x_train);
-bag_of_words_test = vectorizer.transform(x_test);
 
 
 model = MultinomialNB();
 model.fit(bag_of_words_train,y_train);
+
+bag_of_words_test = vectorizer.transform(x_test);
 
 
 # This will make the model predict the user input as spam or ham

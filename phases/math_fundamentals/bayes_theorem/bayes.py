@@ -35,6 +35,13 @@ class NaiveBayes:
         self.word_counts = defaultdict(lambda: defaultdict(int));
         self.class_word_totals = defaultdict(int);
         self.vocab = set();
+
+    
+    # This function creates the vocabulary
+    # Counts the number of spam and ham
+    # class_word_totals stores the number of spam or ham
+    # word_counts stores the label of the word and the amount 
+    # of times its repeated.
         
     def train(self,documents, labels):
         for doc, label in zip(documents, labels):
