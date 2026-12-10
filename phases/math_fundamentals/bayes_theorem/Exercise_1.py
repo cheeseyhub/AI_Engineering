@@ -12,4 +12,7 @@ likelihood = 0.99;  # The accuracy of test ; p(positive | sick);
 false_positive_rate = 1 - likelihood # false positive; p(positive | not sick);
 
 
+positive = false_positive_rate + ((likelihood) * prior) + (false_positive_rate * (1- prior)) # This gets the total probability for positive;
+
+
 
