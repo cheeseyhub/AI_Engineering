@@ -16,9 +16,6 @@ def bayes(prior, likelihood, false_positive_rate):
     return posterior;
 
     
-# result = bayes(prior=0.0001, likelihood=0.99, false_positive_rate=0.01)
-# print(f"P(sick|positive) = {result:.4f}")
-
 
 
 
@@ -62,7 +59,7 @@ class NaiveBayes:
             for word in words:
                 count = self.word_counts[cls].get(word,0);
                 total = self.class_word_totals[cls];
-                score += math.log((count + self.smoothing) / (total + self.smoothing + vocab_size));
+                score += math.log((count + self.smoothing) / (total + self.smoothing * vocab_size));
             if score > best_score:
                 best_score = score;
                 best_class = cls;
