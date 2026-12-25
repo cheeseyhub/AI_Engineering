@@ -9,3 +9,9 @@ def rosenbrock_gradient(params):
     df_dy =  200 * ( y -x ** 2);
 
     return [df_dx, df_dy]
+class GradientDescent:
+    def __init__(self):
+        self.lr = lr;
+        
+    def step(self,params,grads):
+        return [p - self.lr* g for p,g in zip(params,grads)];
