@@ -15,3 +15,10 @@ class GradientDescent:
         
     def step(self,params,grads):
         return [p - self.lr* g for p,g in zip(params,grads)];
+
+        
+class SGDMomentum:
+    def __init__(self,lr=0.001,momentum=0.9):
+        self.lr = lr;
+        self.momentum = momentum;
+        self.velocity =0;
