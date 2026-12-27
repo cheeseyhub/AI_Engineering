@@ -22,3 +22,8 @@ class SGDMomentum:
         self.lr = lr;
         self.momentum = momentum;
         self.velocity =0;
+        
+
+    def step(self, params, grads):
+        if self.velocity  is None:
+            self.velocity = [0.0] * params;
