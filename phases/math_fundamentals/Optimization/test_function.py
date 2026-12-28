@@ -10,7 +10,7 @@ def rosenbrock_gradient(params):
 
     return [df_dx, df_dy]
 class GradientDescent:
-    def __init__(self):
+    def __init__(self,lr):
         self.lr = lr;
         
     def step(self,params,grads):
@@ -21,9 +21,13 @@ class SGDMomentum:
     def __init__(self,lr=0.001,momentum=0.9):
         self.lr = lr;
         self.momentum = momentum;
-        self.velocity =0;
+        self.velocity =None;
         
 
     def step(self, params, grads):
         if self.velocity  is None:
-            self.velocity = [0.0] * params;
+            self.velocity = [0.0] * len(params);
+        self.velocity = [
+            self.momentum  * v + g for v,g in zip(self.velocity,grads)
+        ]
+        return [p - self.lr * v for p,v in zip(params,self.velocity)];
